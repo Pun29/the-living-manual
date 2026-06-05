@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Living Manual - Nate's Brakes</title>
+  <style>
+    :root{
+      --bg:#050607; --panel:#111315; --panel2:#17191c; --line:#282c31; --soft:#9aa3ad;
+      --text:#f5f7fb; --muted:#a2aab4; --blue:#2fc3ff; --gold:#f6c542; --green:#55d58a;
+      --red:#ff6b6b; --orange:#ffac4b; --shadow:0 18px 60px rgba(0,0,0,.4);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at top,#151719 0,#050607 42%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.45}
+    button,input,textarea,select{font:inherit} button{cursor:pointer}
+    .app{width:min(420px,100%);min-height:100vh;margin:0 auto;padding:14px 14px 28px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 160px)}
+    .top{position:sticky;top:0;z-index:10;margin:-14px -14px 14px;padding:14px;background:rgba(5,6,7,.9);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .bar{display:flex;align-items:center;gap:10px}.brand{flex:1}.brand h1{font-size:23px;margin:0;letter-spacing:-.03em}.brand p{margin:0;color:#b8c0ca;font-size:10px;letter-spacing:.28em;text-transform:uppercase}.back,.gear{height:39px;width:39px;border:1px solid var(--line);border-radius:10px;background:#0d0f11;color:#fff;font-size:18px}.mode-pill{margin-top:12px;display:flex;gap:5px;padding:5px;border:1px solid #26313a;background:#0c1013;border-radius:999px}.mode-pill button{flex:1;border:0;border-radius:999px;padding:8px 6px;background:transparent;color:#aeb7c0;font-size:12px;font-weight:800}.mode-pill button.active{background:#eaf7ff;color:#061017}.mode-indicator{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:var(--muted);font-size:12px}.mode-dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:6px;box-shadow:0 0 14px var(--green)}
+    .card{background:linear-gradient(180deg,var(--panel),#0d0e10);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+    .hero{padding:18px;margin:10px 0 16px}.kicker{font-size:10px;color:#7e8894;letter-spacing:.32em;text-transform:uppercase;margin-bottom:10px}.quote{font-size:15px;font-style:italic;color:#fff;margin:0}.search{display:flex;gap:8px;margin:14px 0}.search input{flex:1;background:#15171a;border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--text);outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,195,255,.12)}.search button{border:0;border-radius:12px;background:#f8fafc;color:#050607;padding:0 15px;font-weight:900}
+    .section-title{margin:22px 0 9px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;margin:10px 0;border-radius:14px;background:#111315;border:1px solid var(--line)}.row:hover{border-color:#3b4650}.row strong{font-size:17px}.tag{font-size:11px;color:#111;background:var(--gold);padding:4px 9px;border-radius:999px;font-weight:900;white-space:nowrap}.sub{font-size:12px;color:var(--muted);margin-top:4px}.wins{border-color:#5a4105;background:linear-gradient(180deg,#181305,#0f0d08)}.wins h3{margin:0;color:#ffe07a}.wins small{color:#e0c66b}.win-list{display:grid;gap:9px;margin-top:12px}.win{padding:12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(246,197,66,.18);font-size:13px;color:#f5eed2}
+    .veh-head{padding:16px;margin-bottom:14px}.crumb{font-size:12px;color:var(--blue);font-weight:800}.veh-head h2{margin:8px 0 5px;font-size:25px;letter-spacing:-.04em}.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.spec{padding:11px;border:1px solid var(--line);border-radius:12px;background:#0b0d0f}.spec span{display:block;color:#828c97;font-size:9px;letter-spacing:.2em;text-transform:uppercase}.spec b{font-size:14px}.notice{padding:11px 13px;border-radius:13px;border:1px solid rgba(47,195,255,.28);background:rgba(47,195,255,.06);color:#d8f4ff;font-size:13px;margin-top:12px}
+    .step{margin:10px 0;overflow:hidden}.step summary{list-style:none;display:flex;gap:11px;align-items:flex-start;padding:15px}.step summary::-webkit-details-marker{display:none}.num{min-width:32px;height:32px;border-radius:9px;background:#24282d;display:grid;place-items:center;font-weight:900}.step-title{font-weight:900;font-size:17px}.step-body{padding:0 15px 15px 58px}.step ul{margin:0;padding-left:18px}.step li{margin:8px 0}.torque{margin:13px 0;padding:11px;border-left:4px solid var(--gold);background:rgba(246,197,66,.08);border-radius:10px;font-weight:800;color:#fff0b6}.live-note{margin:10px 0;padding:11px;border:1px solid rgba(85,213,138,.24);border-radius:12px;background:rgba(85,213,138,.08)}.live-note b{display:block;color:#9cffc1;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.quip{margin:10px 0;padding:11px;border:1px solid rgba(255,172,75,.25);border-radius:12px;background:rgba(255,172,75,.08)}.quip b{display:block;color:#ffd095;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+    .addbox{margin-top:13px;padding:12px;border:1px dashed #3b4650;border-radius:13px;background:#0b0e10}.addbox label{display:block;color:#9aa3ad;font-size:11px;text-transform:uppercase;letter-spacing:.16em;margin:8px 0 5px}.addbox input,.addbox textarea,.addbox select{width:100%;border:1px solid var(--line);background:#15181b;color:#fff;border-radius:10px;padding:10px;outline:none}.addbox textarea{min-height:84px;resize:vertical}.primary{width:100%;border:0;border-radius:12px;margin-top:10px;padding:12px;background:var(--blue);color:#001018;font-weight:950}.ghost{border:1px solid var(--line);background:#121416;color:#fff;border-radius:11px;padding:10px 12px;font-weight:850}.danger{background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.38);color:#ffd0d0}.ok{background:rgba(85,213,138,.12);border-color:rgba(85,213,138,.4);color:#cfffe0}.queue-card{padding:14px;margin:10px 0}.queue-card h4{margin:0 0 5px}.meta{color:#aeb7c0;font-size:12px}.queue-card textarea{width:100%;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#15181b;color:#fff;padding:10px;min-height:76px}.actions{display:flex;gap:8px}.actions button{flex:1}.empty{padding:22px;text-align:center;color:#8f98a3;border:1px dashed var(--line);border-radius:14px}.footer{margin-top:26px;text-align:center;color:#7e8790;font-size:11px}.hidden{display:none!important}.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:#c8d0d9;font-size:11px;background:#0d1012}.pending-count{background:#714d00;color:#ffe9a0;border-radius:999px;padding:2px 7px;font-weight:900}.tiny{font-size:11px;color:#838d98}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(392px,calc(100% - 28px));padding:12px 14px;border-radius:12px;background:#edfaff;color:#061017;font-weight:900;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;bottom:28px}@media (min-width:700px){body{background:#050607}.app{border-left:1px solid #1c2024;border-right:1px solid #1c2024}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="bar">
+        <button class="back" id="backBtn" title="Back">←</button>
+        <div class="brand"><h1>Nate's Brakes</h1><p>The Living Manual</p></div>
+        <button class="gear" title="Settings">⚙</button>
+      </div>
+      <div class="mode-pill" aria-label="Mode toggle">
+        <button data-mode="tech" class="active">👀 Tech</button>
+        <button data-mode="contributor">✏️ Contributor</button>
+        <button data-mode="admin">🔑 Admin</button>
+      </div>
+      <div class="mode-indicator"><span><span class="mode-dot"></span><b id="modeName">Tech View</b></span><span id="queueMini">0 pending</span></div>
+    </header>
+
+    <section id="homeView">
+      <div class="hero card">
+        <div class="kicker">Nate's Brakes LLC • Tempe, AZ</div>
+        <p class="quote">“We don't just fix brakes. We develop craftsmen who take pride in protecting people.”</p>
+      </div>
+      <div class="search">
+        <input id="search" placeholder="Search: 2021 Camry, F-150, Honda..." autocomplete="off" />
+        <button id="searchBtn">Search</button>
+      </div>
+      <div class="row wins" id="winsToggle"><div><h3>Wall of Wins</h3><small>Stories from the shop</small></div><span class="tag">Culture</span></div>
+      <div id="winsList" class="win-list hidden"></div>
+      <div class="section-title">Vehicles</div>
+      <div id="vehicleResults"></div>
+      <div class="section-title adminOnly hidden">Admin Review Queue</div>
+      <div id="homeQueue" class="adminOnly hidden"></div>
+    </section>
+
+    <section id="vehicleView" class="hidden">
+      <div class="veh-head card">
+        <div class="crumb" id="homeLink">← Vehicle Library</div>
+        <h2 id="vehTitle"></h2>
+        <div class="sub" id="vehSub"></div>
+        <div class="spec-grid" id="specGrid"></div>
+        <div class="notice">Step-level notes stay attached where techs need them. Contributor submissions are hidden until Nate approves them.</div>
+      </div>
+      <div class="section-title">The Nate 8</div>
+      <div id="steps"></div>
+    </section>
+
+    <section id="adminView" class="hidden">
+      <div class="hero card"><div class="kicker">Admin / Nate Mode</div><p class="quote">Review, edit, approve, or reject incoming field notes and procedure suggestions.</p></div>
+      <div class="section-title">Pending Submissions</div>
+      <div id="queue"></div>
+    </section>
+
+    <p class="footer">Shop guidance only — always verify torque specs against OEM source</p>
+  </main>
+  <div id="toast" class="toast"></div>
+
+<script>
+const nate8=[
+ {id:1,title:'Arrive & Connect',items:['Start job in HCP','Greet customer by name','Confirm the issue','Collect key and lug nut key if applicable']},
+ {id:2,title:'Safe Setup',items:['Unpack vehicle','Jack up safely using proper jack point','Place jack stand','Remove wheel face up','Place cardboard under wheel area especially on clean driveways','Raise hood and loosen brake fluid reservoir cap','Take BEFORE photo']},
+ {id:3,title:'Disassemble & Prep',items:['Turn wheel for bolt access if working alone','Remove caliper bolts and hang from S-bracket NEVER by the brake line','Push piston fully in without overflowing reservoir','Remove old pads noting installation (photo if weird)','Sand glaze off rotor both faces','Replace hardware/brake clips']},
+ {id:4,title:'Install New Brake Pads',items:['Heart of the job','Install new pads','Vehicle-specific sub-steps load here']},
+ {id:5,title:'Reinstall Caliper & Fluid Check',items:['Clean and lube slider pins','Clean and lube caliper face and fingers','Place caliper over pads without twisting brake line','Torque caliper bolts to spec','Take AFTER photo','Check brake fluid % and record in HCP']},
+ {id:6,title:'Quality Check & Reassembly',items:['Mental checklist','Confirm all clips seated and hardware correct','Install wheel with star pattern','Remove jack stand','Lower vehicle','Torque lug nuts by hand to spec','Return lug nut key','PUMP BRAKE PEDAL']},
+ {id:7,title:'Wrap Up & Payment',items:['Clean work area','Put away tools especially S-hooks','Finish job in HCP','Collect payment','Mention brake fluid or other needs','Ask for review in person while wrapping up']},
+ {id:8,title:'Drive Away Thankful',items:['Leave grateful for a job done with integrity','Send review request text after driving away']}
+];
+const vehicles=[
+ {id:'crv2019',year:2019,make:'Honda',model:'CR-V',brake:'Front pads, dual piston, no EPB',caliper:32,lug:80,quirks:{3:"Passenger side bracket bolt often has thread lock from factory — apply heat before removing or you'll strip it."},notes:{5:["Brake fluid tends to run high on this model — extract some before pushing piston or it will overflow."]}},
+ {id:'camry2021',year:2021,make:'Toyota',model:'Camry',brake:'Front pads, single piston, no EPB',caliper:25,lug:76,quirks:{3:"Rotor has a retaining screw between two lug holes — remove it first or rotor won't come off."},notes:{4:["OEM pads have a wear indicator on the inner pad only — make sure aftermarket replacement matches orientation."]}},
+ {id:'f1502018',year:2018,make:'Ford',model:'F-150',brake:'Front pads, single piston, no EPB',caliper:26,lug:150,quirks:{2:"Factory jack points on aluminum frame models are easy to miss — confirm location before lifting or you'll dent the frame."},notes:{3:["Slide pins on this generation seize frequently — if they don't move freely after cleaning, replace them, don't just lube them."]}},
+ {id:'tacoma2020',year:2020,make:'Toyota',model:'Tacoma',brake:'Rear drums (not disc), no EPB',caliper:null,lug:85,quirks:{3:"Drum may be rusted to hub — use rubber mallet on backside, never pry from the front."},notes:{6:["Adjust drum shoes after reassembly — back the adjuster off until wheel spins freely with slight drag."]}}
+];
+const wins=[
+ 'A Tempe driveway job finished cleaner than it started: cardboard down, wheels face-up, zero marks left behind.',
+ 'A seized F-150 slide pin was caught during prep and replaced before it became a comeback.',
+ 'A tech pumped the pedal before moving the car and caught a soft pedal while still safely parked.'
+];
+let state={mode:'tech',view:'home',currentVehicle:null,activeStep:1,pending:[
+ {id:crypto.randomUUID(),vehicleId:'crv2019',stepId:3,type:'Procedure Suggestion',name:'Marco',text:'Add a reminder to verify reservoir level before and after pushing pistons on dual-piston front calipers.'}
+]};
+const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function escapeHtml(str){return String(str).replace(/[&<>'"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[m]))}
+function setMode(mode){state.mode=mode;$$('.mode-pill button').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('#modeName').textContent={tech:'Tech View',contributor:'Contributor Mode',admin:'Admin / Nate Mode'}[mode];$('.mode-dot').style.background=mode==='admin'?'var(--gold)':mode==='contributor'?'var(--blue)':'var(--green)';updateViews();renderAll()}
+function updateViews(){
+ $('#homeView').classList.toggle('hidden',state.view!=='home');$('#vehicleView').classList.toggle('hidden',state.view!=='vehicle');$('#adminView').classList.toggle('hidden',state.view!=='admin');
+ if(state.mode==='admin' && state.view==='home') $$('.adminOnly').forEach(x=>x.classList.remove('hidden')); else $$('.adminOnly').forEach(x=>x.classList.add('hidden'));
+ $('#backBtn').style.visibility=state.view==='home'?'hidden':'visible';
+ $('#queueMini').innerHTML=`<span class="pending-count">${state.pending.length}</span> pending`;
+}
+function openVehicle(id){state.currentVehicle=vehicles.find(v=>v.id===id);state.view='vehicle';state.activeStep=1;updateViews();renderVehicle();window.scrollTo(0,0)}
+function renderVehicles(){const q=$('#search').value.trim().toLowerCase();const found=vehicles.filter(v=>`${v.year} ${v.make} ${v.model} ${v.brake}`.toLowerCase().includes(q));$('#vehicleResults').innerHTML=found.map(v=>`<div class="row" data-open="${v.id}"><div><strong>${v.year} ${v.make} ${v.model}</strong><div class="sub">${v.brake}</div></div><span class="tag">${v.lug} ft-lbs</span></div>`).join('')||'<div class="empty">No vehicles found. Try make, model, or year.</div>';$$('[data-open]').forEach(el=>el.onclick=()=>openVehicle(el.dataset.open))}
+function renderWins(){ $('#winsList').innerHTML=wins.map(w=>`<div class="win">${escapeHtml(w)}</div>`).join('') }
+function renderVehicle(){const v=state.currentVehicle;if(!v)return;$('#vehTitle').textContent=`${v.year} ${v.make} ${v.model}`;$('#vehSub').textContent=v.brake;$('#specGrid').innerHTML=`<div class="spec"><span>Caliper bolts</span><b>${v.caliper? v.caliper+' ft-lbs':'N/A - rear drum'}</b></div><div class="spec"><span>Lug nuts</span><b>${v.lug} ft-lbs</b></div><div class="spec"><span>EPB</span><b>${v.brake.includes('no EPB')?'No EPB':'Verify'}</b></div><div class="spec"><span>Brake type</span><b>${v.brake.includes('Rear drums')?'Rear drum':'Front disc'}</b></div>`;renderSteps()}
+function stepNotes(v,stepId){return v.notes[stepId]||[]}
+function renderSteps(){const v=state.currentVehicle;$('#steps').innerHTML=nate8.map(s=>{
+ const torque=s.id===5?`<div class="torque">Caliper bolt torque: ${v.caliper? v.caliper+' ft-lbs':'Not applicable — rear drum procedure. Verify drum hardware specs.'}</div>`:s.id===6?`<div class="torque">Lug nut torque: ${v.lug} ft-lbs</div>`:'';
+ const quirk=v.quirks[s.id]?`<div class="quip"><b>Vehicle quirk</b>${escapeHtml(v.quirks[s.id])}</div>`:'';
+ const notes=stepNotes(v,s.id).map(n=>`<div class="live-note"><b>Approved field note</b>${escapeHtml(n)}</div>`).join('');
+ const add=state.mode==='contributor'?addForm(v,s):'';
+ return `<details class="step card" ${s.id===state.activeStep?'open':''} data-step="${s.id}"><summary><span class="num">${s.id}</span><div><div class="step-title">${s.title}</div><div class="tiny">Tap to expand/collapse</div></div></summary><div class="step-body"><ul>${s.items.map(i=>`<li>${escapeHtml(i)}</li>`).join('')}</ul>${torque}${quirk}${notes}${add}</div></details>`;
+ }).join('');
+ $$('.step').forEach(d=>d.addEventListener('toggle',()=>{if(d.open) state.activeStep=Number(d.dataset.step)}));
+ $$('.submitNote').forEach(btn=>btn.onclick=submitNote);
+}
+function addForm(v,s){return `<div class="addbox"><b>Submit for Nate approval</b><label>Your name</label><input class="nm" placeholder="Name"><label>Submission type</label><select class="tp"><option>Field Note</option><option>Procedure Suggestion</option></select><label>Note for Step ${s.id}</label><textarea class="tx" placeholder="Share a precise, job-tested tip..."></textarea><button class="primary submitNote" data-vehicle="${v.id}" data-step="${s.id}">Send to Review Queue</button></div>`}
+function submitNote(e){const box=e.target.closest('.addbox');const name=box.querySelector('.nm').value.trim()||'Unnamed tech';const type=box.querySelector('.tp').value;const text=box.querySelector('.tx').value.trim();if(!text){toast('Add note text first.');return}state.pending.unshift({id:crypto.randomUUID(),vehicleId:e.target.dataset.vehicle,stepId:Number(e.target.dataset.step),type,name,text});box.querySelector('.tx').value='';box.querySelector('.nm').value='';toast('Submitted to Nate for approval.');renderAll()}
+function renderQueue(target='#queue'){const wrap=$(target);if(!state.pending.length){wrap.innerHTML='<div class="empty">No pending submissions. Approved notes will appear directly on their step.</div>';return}wrap.innerHTML=state.pending.map(p=>{const v=vehicles.find(x=>x.id===p.vehicleId);const s=nate8.find(x=>x.id===p.stepId);return `<div class="queue-card card" data-pending="${p.id}"><h4>${escapeHtml(p.type)} • Step ${p.stepId}: ${escapeHtml(s.title)}</h4><div class="meta">${escapeHtml(v.year+' '+v.make+' '+v.model)} • Submitted by ${escapeHtml(p.name)}</div><textarea>${escapeHtml(p.text)}</textarea><div class="actions"><button class="ghost ok approve">Approve</button><button class="ghost danger reject">Reject</button></div></div>`}).join('');wrap.querySelectorAll('.approve').forEach(b=>b.onclick=approve);wrap.querySelectorAll('.reject').forEach(b=>b.onclick=reject)}
+function approve(e){const card=e.target.closest('[data-pending]');const id=card.dataset.pending;const p=state.pending.find(x=>x.id===id);const edited=card.querySelector('textarea').value.trim();const v=vehicles.find(x=>x.id===p.vehicleId);if(p.type==='Field Note'){v.notes[p.stepId]=v.notes[p.stepId]||[];v.notes[p.stepId].push(edited)}else{v.notes[p.stepId]=v.notes[p.stepId]||[];v.notes[p.stepId].push('Procedure update approved: '+edited)}state.pending=state.pending.filter(x=>x.id!==id);toast('Approved — now live on the step.');renderAll()}
+function reject(e){const id=e.target.closest('[data-pending]').dataset.pending;state.pending=state.pending.filter(x=>x.id!==id);toast('Rejected and removed.');renderAll()}
+function renderAll(){updateViews();renderVehicles();renderWins();renderQueue('#queue');renderQueue('#homeQueue');if(state.currentVehicle)renderVehicle()}
+$$('.mode-pill button').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode); if(b.dataset.mode==='admin'){state.view='admin'} else if(state.view==='admin'){state.view='home'} updateViews();renderAll()});
+$('#search').addEventListener('input',renderVehicles);$('#searchBtn').onclick=renderVehicles;$('#winsToggle').onclick=()=>$('#winsList').classList.toggle('hidden');$('#homeLink').onclick=()=>{state.view='home';updateViews();renderAll();window.scrollTo(0,0)};$('#backBtn').onclick=()=>{state.view='home';updateViews();renderAll();window.scrollTo(0,0)};
+renderAll();
+</script>
+</body>
+</html>
